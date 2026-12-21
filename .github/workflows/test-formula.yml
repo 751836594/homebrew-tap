@@ -29,10 +29,19 @@ jobs:
         run: |
           echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
           echo "/home/linuxbrew/.linuxbrew/sbin" >> "$GITHUB_PATH"
-      - name: Install and test formula
+      - name: Mount checked-out tap and test formula
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: |
-          brew install --formula ./Formula/gh-prloop.rb
-          brew test ./Formula/gh-prloop.rb
+          TAP_DIR="$(brew --repository)/Library/Taps/751836594/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$PWD" "$TAP_DIR"
+          brew trust 751836594/tap 2>/dev/null || true
+          brew install 751836594/tap/gh-prloop
+          brew test 751836594/tap/gh-prloop
           gh-prloop version
+          test -f "$(brew --prefix)/share/zsh/site-functions/_gh-prloop"
+          test -f "$(brew --prefix)/etc/bash_completion.d/gh-prloop"
+          test -f "$(brew --prefix)/share/fish/vendor_completions.d/gh-prloop.fish"
