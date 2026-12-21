@@ -106,7 +106,7 @@ def render_formula(version: str, hashes: dict[str, str]) -> str:
       Hardware::CPU.arm? ? "linux-arm64" : "linux-amd64"
     end
     bin.install binary => "gh-prloop"
-    generate_completions_from_executable(bin/"gh-prloop", "completion", shells: [:bash, :zsh, :fish])
+    generate_completions_from_executable(bin/"gh-prloop", "completion")
   end
 
   test do
