@@ -1,28 +1,28 @@
 class GhPrloop < Formula
   desc "Post-PR triage, CI flake diagnosis, and coding-agent Markdown context packer"
   homepage "https://github.com/751836594/gh-prloop"
-  version "0.8.0"
+  version "0.9.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/751836594/gh-prloop/releases/download/v0.8.0/darwin-arm64", using: :nounzip
-      sha256 "236881aebf36f61e096f01755ed6470e67ffb378ac571b53224ea8eb46d0d171"
+      url "https://github.com/751836594/gh-prloop/releases/download/v0.9.0/darwin-arm64", using: :nounzip
+      sha256 "271c4ee0a688284c17b37907a368f29a772e50f19742efccbddb236e7ad6548c"
     end
     on_intel do
-      url "https://github.com/751836594/gh-prloop/releases/download/v0.8.0/darwin-amd64", using: :nounzip
-      sha256 "307f4729f7161133791bf2b920a1390f6a4c4ba041f27729d6ae76dd0e9b549c"
+      url "https://github.com/751836594/gh-prloop/releases/download/v0.9.0/darwin-amd64", using: :nounzip
+      sha256 "e9a24e40025b7a6b509c5ff5a5e564af174f36edb1c44344bd6e81663347947a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/751836594/gh-prloop/releases/download/v0.8.0/linux-arm64", using: :nounzip
-      sha256 "228ca4784fd89d405467f48e8d30e1ad8bd9993eeb5c27ff811db8c788ed462a"
+      url "https://github.com/751836594/gh-prloop/releases/download/v0.9.0/linux-arm64", using: :nounzip
+      sha256 "800ac4fa5419f14c496e1a360590ed10be22ca3f29a0b49481803e4301ae85e5"
     end
     on_intel do
-      url "https://github.com/751836594/gh-prloop/releases/download/v0.8.0/linux-amd64", using: :nounzip
-      sha256 "d344d92f87455361b3c3f782adc69e0b9c652e325b5b13b80253a3035b1b3fa3"
+      url "https://github.com/751836594/gh-prloop/releases/download/v0.9.0/linux-amd64", using: :nounzip
+      sha256 "c773c63dec1c3bbc06c792415560683b44ffd0c8a6d5089be33467fe47385698"
     end
   end
 
