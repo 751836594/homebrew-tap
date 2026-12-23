@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update Formula/gh-prloop.rb from a GitHub Release of 751836594/gh-prloop."""
+"""Update Formula/gh-prloop.rb from a GitHub Release of junwen-lu/gh-prloop."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import re
 import sys
 import urllib.request
 
-SOURCE_REPO = "751836594/gh-prloop"
+SOURCE_REPO = "junwen-lu/gh-prloop"
 SEMVER_RE = re.compile(r"^v?(\d+\.\d+\.\d+)$")
 ASSETS = ("darwin-arm64", "darwin-amd64", "linux-arm64", "linux-amd64")
 
@@ -20,7 +20,7 @@ ASSETS = ("darwin-arm64", "darwin-amd64", "linux-arm64", "linux-amd64")
 def github_headers() -> dict[str, str]:
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "751836594-homebrew-tap-updater",
+        "User-Agent": "junwen-lu-homebrew-tap-updater",
     }
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if token:
@@ -35,7 +35,7 @@ def fetch_json(url: str) -> dict:
 
 
 def sha256_url(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "751836594-homebrew-tap-updater"})
+    req = urllib.request.Request(url, headers={"User-Agent": "junwen-lu-homebrew-tap-updater"})
     digest = hashlib.sha256()
     with urllib.request.urlopen(req, timeout=120) as resp:
         while True:
